@@ -364,7 +364,7 @@ Established in 2015, Oxylabs is a market-leading web intelligence collection
 platform, driven by the highest business, ethics, and compliance standards,
 enabling companies worldwide to unlock data-driven insights.
 
-[![image](https://oxylabs.io/images/og-image.png)](https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=oxylabs-mcp&utm_campaign=banner&groupid=877)
+[![oxylabs-mcp](https://raw.githubusercontent.com/oxylabs/oxylabs-mcp/refs/heads/main/oxylabs-banner.png)](https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=oxylabs-mcp&utm_campaign=banner&groupid=877)
 
 <div align="center">
 <sub>
