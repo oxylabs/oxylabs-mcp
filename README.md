@@ -70,8 +70,8 @@ Oxylabs MCP provides two sets of tools that can be used together or independentl
 
 Before you begin, make sure you have **at least one** of the following:
 
-- **Oxylabs Web Scraper API account**: obtain an API token (or your username and password) from the [Oxylabs dashboard](https://dashboard.oxylabs.io/);
-- **Oxylabs AI Studio API key**: obtain your API key from [Oxylabs AI Studio](https://aistudio.oxylabs.io/settings/api-key) (1000 credits free).
+- **Oxylabs Web Scraper API account**: obtain an API token (or your username and password) from the [Oxylabs dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=oxylabs-mcp&groupid=877);
+- **Oxylabs AI Studio API key**: obtain your API key from [Oxylabs AI Studio](https://aistudio.oxylabs.io/settings/api-key?utm_source=github&utm_medium=referral&utm_content=oxylabs-mcp&groupid=877) (1000 credits free).
 
 To run the server locally (Option 2 below) you will also need the [uv](https://docs.astral.sh/uv/) package manager:
 
