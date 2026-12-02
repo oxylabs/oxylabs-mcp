@@ -9,6 +9,8 @@
   <em>The missing link between AI models and the real‑world web: one API that delivers clean, structured data from any site.</em>
 </p>
 
+[![Oxylabs promo code](https://raw.githubusercontent.com/oxylabs/product-integrations/refs/heads/master/banners/146-oxylabs-mcp.png)](https://oxylabs.io/pages/gitoxy?utm_source=github&utm_medium=referral&utm_content=oxylabs-mcp&utm_campaign=banner&groupid=877)
+
 <div align="center">
 
 <a href="https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=oxylabs-mcp&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/🚀_Get_Started-FF6B35?style=for-the-badge" alt="Get started"></a>
