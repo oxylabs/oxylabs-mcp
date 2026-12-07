@@ -33,6 +33,19 @@
 </div>
 
 ---
+- [Overview](#-overview)
+- [MCP Tools](#-mcp-tools)
+- [Prerequisites](#-prerequisites)
+- [Configuration](#-configuration)
+- [Logging](#-logging)
+- [Key Features](#-key-features)
+- [Why Oxylabs MCP?](#why-oxylabs-mcp-nbsp-)
+- [Practical use cases](#practical-use-cases)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [License](#-license)
+- [About Oxylabs](#about-oxylabs)
+
 ## Disclaimer
 This repository is still fully supported, but if you are using Oxylabs Web API please refer to Web API MCP repository:
 [Web API MCP](https://github.com/oxylabs/web-api-mcp)
@@ -50,6 +63,8 @@ mcp-name: io.oxylabs/oxylabs-mcp
 Oxylabs MCP provides two sets of tools that can be used together or independently:
 
 ### Oxylabs Web Scraper API tools
+
+> **About these tools:** Web Scraper API is currently available to existing customers only — the documentation now lists it as *Web Scraper API (Classic)*. These four tools stay here for customers who already use it. For a new integration, use the [Oxylabs Web API MCP server](https://github.com/oxylabs/web-api-mcp) instead.
 
 1. **universal_scraper**: scrapes any URL, with optional JavaScript rendering, geo-targeting, and Markdown/HTML/links output;
 2. **google_search_scraper**: extracts results from Google Search, with optional parsing into structured JSON;
@@ -353,6 +368,55 @@ The Oxylabs MCP server makes that happen by doing the boring parts for you:
 | **Optional structured parsers** (Google, Amazon, etc.)                     | One‑line access to popular targets       |
 
 ---
+
+## Practical use cases
+
+| Use case | Which tool does the work |
+| --- | --- |
+| Reading any URL inside an AI assistant | `universal_scraper`, with optional JavaScript rendering and geo-targeting |
+| Pulling Google results as structured JSON | `google_search_scraper` |
+| Amazon search and product data | `amazon_search_scraper` and `amazon_product_scraper` |
+| Feeding clean text into a prompt or vector database | HTML is converted to Markdown automatically |
+| Reaching geo-restricted pages | Automatic IP rotation across a pool covering 195+ countries |
+| Single-page applications | Full headless-browser rendering, with Mobile and Desktop viewports |
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Should I use this server or the Web API MCP server?
+
+This repository is fully supported and built on Web Scraper API. If you are using the Oxylabs
+**Web API**, use [web-api-mcp](https://github.com/oxylabs/web-api-mcp) instead — it is the server for
+that product.
+
+### What credentials does it need?
+
+Your Oxylabs Web Scraper API username and password. The AI Studio tools use an AI Studio API key.
+Both are set as environment variables — see [Configuration](#-configuration).
+
+### Do I have to install anything?
+
+Not for the hosted option. [Configuration](#-configuration) covers both the hosted server and running
+it locally with `uv`.
+
+### Which assistants does it work with?
+
+Any MCP client. The configuration section covers the common ones, and the server runs on macOS,
+Windows and Linux.
+
+### Can it render JavaScript-heavy pages?
+
+Yes. Rendering is a per-request option, so you can choose full JavaScript rendering, HTML only, or
+none, and emulate a Mobile or Desktop viewport.
+
+## Learn more
+
+- [MCP documentation](https://developers.oxylabs.io/ai-workflows/mcp?utm_source=github&utm_medium=referral&utm_content=oxylabs-mcp&groupid=877)
+- [Web Scraper API documentation](https://developers.oxylabs.io/products/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=oxylabs-mcp&groupid=877)
+- [All Oxylabs integrations](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=oxylabs-mcp&groupid=877)
+
+Related repositories: [Web API MCP](https://github.com/oxylabs/web-api-mcp), [Agent Skills](https://github.com/oxylabs/agent-skills), [Web API Skills](https://github.com/oxylabs/web-api-skills)
 
 ## 🛡️ License
 
