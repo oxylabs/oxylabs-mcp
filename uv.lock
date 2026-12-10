@@ -1446,7 +1446,7 @@ wheels = [
 
 [[package]]
 name = "oxylabs-mcp"
-version = "0.10.2"
+version = "0.10.4"
 source = { editable = "." }
 dependencies = [
     { name = "fastmcp" },
