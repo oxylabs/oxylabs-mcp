@@ -1429,24 +1429,8 @@ wheels = [
 ]
 
 [[package]]
-name = "oxylabs-ai-studio"
-version = "0.2.22"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "httpx" },
-    { name = "pydantic" },
-    { name = "pydantic-settings" },
-    { name = "python-dotenv" },
-    { name = "tenacity" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/05/2e/95a25859c719adf53d173ca6065853fd68edd0665f950a74161d65a87dac/oxylabs_ai_studio-0.2.22.tar.gz", hash = "sha256:c5a7d21174074c679f4cc5660d29b0c777ddb7b11e01d58df8ebb119124bd75a", size = 2389730, upload-time = "2026-07-09T10:50:55.157Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/d7/b9/a1a81c83a790071cc720ab207b5e89377d51994eabb89a06814b9c4b9912/oxylabs_ai_studio-0.2.22-py3-none-any.whl", hash = "sha256:ba0368f220b1bbdcaf47110a50166dcec03d911e52c7ddf7ca756e93bab33465", size = 17101, upload-time = "2026-07-09T10:50:53.123Z" },
-]
-
-[[package]]
 name = "oxylabs-mcp"
-version = "0.10.4"
+version = "0.11.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastmcp" },
@@ -1455,7 +1439,6 @@ dependencies = [
     { name = "lxml-html-clean" },
     { name = "markdownify" },
     { name = "mcp" },
-    { name = "oxylabs-ai-studio" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
 ]
@@ -1486,7 +1469,6 @@ requires-dist = [
     { name = "lxml-html-clean", specifier = ">=0.4.4" },
     { name = "markdownify", specifier = "==1.2.2" },
     { name = "mcp", specifier = ">=1.29.0,<2" },
-    { name = "oxylabs-ai-studio", specifier = ">=0.2.20" },
     { name = "pydantic", specifier = ">=2.13.3" },
     { name = "pydantic-settings", specifier = ">=2.14.0" },
 ]

@@ -23,7 +23,6 @@ from lxml.html.clean import Cleaner
 from markdownify import markdownify
 from mcp.server.fastmcp import Context
 from mcp.shared.context import RequestContext
-from oxylabs_ai_studio.utils import is_api_key_valid  # type: ignore[import-untyped]
 from starlette import status
 
 from oxylabs_mcp.config import settings
@@ -35,7 +34,6 @@ logger = logging.getLogger(__name__)
 USERNAME_ENV = "OXYLABS_USERNAME"
 PASSWORD_ENV = "OXYLABS_PASSWORD"  # noqa: S105  # nosec
 API_TOKEN_ENV = "OXYLABS_API_TOKEN"  # noqa: S105  # nosec
-AI_STUDIO_API_KEY_ENV = "OXYLABS_AI_STUDIO_API_KEY"
 
 AUTHORIZATION_HEADER = "authorization"
 
@@ -51,12 +49,6 @@ CREDENTIAL_HEADER_PAIRS = (
 # 'Authorization: Bearer <token>' for clients that reserve the Authorization
 # header for their own use.
 API_TOKEN_HEADER = "x-oxylabs-api-token"  # noqa: S105  # nosec
-
-# Headers accepted for the AI Studio API key, in priority order.
-AI_STUDIO_API_KEY_HEADERS = (
-    "x-oxylabs-ai-studio-api-key",
-    "oxylabs_ai_studio_api_key",
-)
 
 SCRAPER_CREDENTIALS_MISSING_HTTP = (
     "Oxylabs Web Scraper API credentials are not provided. "
@@ -77,17 +69,6 @@ SCRAPER_CREDENTIALS_REJECTED = (
     "Oxylabs Web Scraper API rejected the credentials (401 Unauthorized). "
     "Check your API token, or your username and password, "
     "at https://dashboard.oxylabs.io/"
-)
-AI_STUDIO_API_KEY_MISSING_HTTP = (
-    "Oxylabs AI Studio API key is not provided. "
-    "Pass an 'X-Oxylabs-AI-Studio-Api-Key' header. "
-    "Get your API key at https://aistudio.oxylabs.io/settings/api-key"
-)
-AI_STUDIO_API_KEY_MISSING_STDIO = (
-    "Oxylabs AI Studio API key is not provided. "
-    "Set the OXYLABS_AI_STUDIO_API_KEY environment variable "
-    "in the MCP server configuration. "
-    "Get your API key at https://aistudio.oxylabs.io/settings/api-key"
 )
 
 
@@ -305,20 +286,6 @@ def get_oxylabs_auth() -> tuple[str | None, str | None]:
     return os.environ.get(USERNAME_ENV), os.environ.get(PASSWORD_ENV)
 
 
-def get_oxylabs_ai_studio_api_key() -> str | None:
-    """Extract the Oxylabs AI Studio API key."""
-    if settings.MCP_TRANSPORT == "streamable-http":
-        request_headers: dict[str, str] = dict(
-            get_context().request_context.request.headers  # type: ignore[union-attr]
-        )
-        for header in AI_STUDIO_API_KEY_HEADERS:
-            if ai_studio_api_key := request_headers.get(header):
-                return ai_studio_api_key
-        return None
-
-    return os.getenv(AI_STUDIO_API_KEY_ENV)
-
-
 @asynccontextmanager
 async def oxylabs_client() -> AsyncIterator[_OxylabsClientWrapper]:
     """Async context manager for Oxylabs client that is used in MCP tools."""
@@ -356,26 +323,6 @@ async def oxylabs_client() -> AsyncIterator[_OxylabsClientWrapper]:
             raise MCPServerError(f"Request error during POST request: {e}") from None
         except Exception as e:
             raise MCPServerError(f"Error: {str(e) or repr(e)}") from None
-
-
-def get_and_verify_oxylabs_ai_studio_api_key() -> str:
-    """Extract and verify the Oxylabs AI Studio API key."""
-    ai_studio_api_key = get_oxylabs_ai_studio_api_key()
-
-    if ai_studio_api_key is None:
-        if settings.MCP_TRANSPORT == "streamable-http":
-            msg = AI_STUDIO_API_KEY_MISSING_HTTP
-        else:
-            msg = AI_STUDIO_API_KEY_MISSING_STDIO
-        logger.warning(msg)
-        raise ValueError(msg)
-    if not is_api_key_valid(ai_studio_api_key):
-        raise ValueError(
-            "The provided Oxylabs AI Studio API key is not valid. "
-            "Check your API key at https://aistudio.oxylabs.io/settings/api-key"
-        )
-
-    return ai_studio_api_key
 
 
 def extract_links_with_text(html: str, base_url: str | None = None) -> list[str]:

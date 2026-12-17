@@ -58,9 +58,7 @@ mcp-name: io.oxylabs/oxylabs-mcp
 
 ## 🛠️ MCP Tools
 
-Oxylabs MCP provides two sets of tools that can be used together or independently:
-
-### Oxylabs Web Scraper API tools
+Oxylabs MCP provides the following Web Scraper API tools:
 
 > **About these tools:** Web Scraper API is currently available to existing customers only — the documentation now lists it as *Web Scraper API (Classic)*. These four tools stay here for customers who already use it. For a new integration, use the [Oxylabs Web API MCP server](https://github.com/oxylabs/web-api-mcp) instead.
 
@@ -69,22 +67,10 @@ Oxylabs MCP provides two sets of tools that can be used together or independentl
 3. **amazon_search_scraper**: scrapes Amazon search result pages, with optional parsing into structured JSON;
 4. **amazon_product_scraper**: extracts data from individual Amazon product pages.
 
-### Oxylabs AI Studio tools
-
-5. **ai_scraper**: scrapes content from any URL with AI-powered extraction, in JSON, CSV, Markdown, or TOON format;
-6. **ai_crawler**: crawls a website from a starting URL based on a prompt and collects data across multiple pages;
-7. **ai_browser_agent**: controls a real browser based on a prompt — navigates, clicks, fills forms — and returns the result;
-8. **ai_search**: searches the web and optionally returns Markdown content of each result;
-9. **ai_map**: maps a website's URLs, filtered by keywords or a prompt;
-10. **generate_schema**: generates an OpenAPI-format JSON schema for structured extraction with the AI tools above.
-
 
 ## ✅ Prerequisites
 
-Before you begin, make sure you have **at least one** of the following:
-
-- **Oxylabs Web Scraper API account**: obtain an API token (or your username and password) from the [Oxylabs dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=oxylabs-mcp&groupid=877);
-- **Oxylabs AI Studio API key**: obtain your API key from [Oxylabs AI Studio](https://aistudio.oxylabs.io/settings/api-key?utm_source=github&utm_medium=referral&utm_content=oxylabs-mcp&groupid=877) (1000 credits free).
+Before you begin, make sure you have an **Oxylabs Web Scraper API account**: obtain an API token (or your username and password) from the [Oxylabs dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=oxylabs-mcp&groupid=877).
 
 To run the server locally (Option 2 below) you will also need the [uv](https://docs.astral.sh/uv/) package manager:
 
@@ -119,7 +105,6 @@ Credentials are passed with request headers:
 | Web Scraper API token (alternative)           | `X-Oxylabs-Api-Token`                               |
 | Web Scraper API username and password         | `Authorization: Basic <base64(username:password)>`  |
 | Web Scraper API username and password (alt.)  | `X-Oxylabs-Username` and `X-Oxylabs-Password`       |
-| AI Studio                                     | `X-Oxylabs-AI-Studio-Api-Key`                       |
 
 If both an API token and a username and password are passed, the token is used.
 
@@ -127,8 +112,7 @@ Setup with **Claude Code**:
 
 ```bash
 claude mcp add --transport http oxylabs https://mcp.oxylabs.io/mcp \
-  --header "Authorization: Bearer YOUR_API_TOKEN" \
-  --header "X-Oxylabs-AI-Studio-Api-Key: YOUR_API_KEY"
+  --header "Authorization: Bearer YOUR_API_TOKEN"
 ```
 
 Setup with **Cursor** or any client that supports remote MCP servers with custom headers:
@@ -139,8 +123,7 @@ Setup with **Cursor** or any client that supports remote MCP servers with custom
     "oxylabs": {
       "url": "https://mcp.oxylabs.io/mcp",
       "headers": {
-        "Authorization": "Bearer YOUR_API_TOKEN",
-        "X-Oxylabs-AI-Studio-Api-Key": "YOUR_API_KEY"
+        "Authorization": "Bearer YOUR_API_TOKEN"
       }
     }
   }
@@ -164,12 +147,10 @@ Oxylabs MCP server supports the following environment variables:
 | `OXYLABS_API_TOKEN`         | Your Oxylabs Web Scraper API token            |         |
 | `OXYLABS_USERNAME`          | Your Oxylabs Web Scraper API username         |         |
 | `OXYLABS_PASSWORD`          | Your Oxylabs Web Scraper API password         |         |
-| `OXYLABS_AI_STUDIO_API_KEY` | Your Oxylabs AI Studio API key                |         |
 | `LOG_LEVEL`                 | Log level for the logs returned to the client | `INFO`  |
 
 For the Web Scraper API tools, set either `OXYLABS_API_TOKEN` or both `OXYLABS_USERNAME` and
-`OXYLABS_PASSWORD`. If both are set, the token is used. For the AI Studio tools, set
-`OXYLABS_AI_STUDIO_API_KEY`.
+`OXYLABS_PASSWORD`. If both are set, the token is used.
 
 All tools are always listed; calling a tool without the credentials it needs returns an error
 message explaining what to configure.
@@ -188,8 +169,7 @@ Installs the [package from PyPI](https://pypi.org/project/oxylabs-mcp/) and runs
       "command": "uvx",
       "args": ["oxylabs-mcp"],
       "env": {
-        "OXYLABS_API_TOKEN": "YOUR_API_TOKEN",
-        "OXYLABS_AI_STUDIO_API_KEY": "YOUR_API_KEY"
+        "OXYLABS_API_TOKEN": "YOUR_API_TOKEN"
       }
     }
   }
@@ -212,8 +192,7 @@ Useful for development — runs the server from a local clone of this repository
         "oxylabs-mcp"
       ],
       "env": {
-        "OXYLABS_API_TOKEN": "YOUR_API_TOKEN",
-        "OXYLABS_AI_STUDIO_API_KEY": "YOUR_API_KEY"
+        "OXYLABS_API_TOKEN": "YOUR_API_TOKEN"
       }
     }
   }
@@ -236,7 +215,6 @@ With the HTTP transport, credentials are passed per request instead of environme
 | Web Scraper API token (alternative)           | `X-Oxylabs-Api-Token` header                                          |
 | Web Scraper API username and password         | `Authorization: Basic <base64(username:password)>` (HTTP Basic auth)  |
 | Web Scraper API username and password (alt.)  | `X-Oxylabs-Username` and `X-Oxylabs-Password` headers                 |
-| AI Studio                                     | `X-Oxylabs-AI-Studio-Api-Key` header                                  |
 
 Example client configuration:
 
@@ -246,8 +224,7 @@ Example client configuration:
     "oxylabs": {
       "url": "https://your-host:8000/mcp",
       "headers": {
-        "Authorization": "Bearer YOUR_API_TOKEN",
-        "X-Oxylabs-AI-Studio-Api-Key": "YOUR_API_KEY"
+        "Authorization": "Bearer YOUR_API_TOKEN"
       }
     }
   }
@@ -390,7 +367,7 @@ that product.
 
 ### What credentials does it need?
 
-Your Oxylabs Web Scraper API username and password. The AI Studio tools use an AI Studio API key.
+Your Oxylabs Web Scraper API username and password.
 Both are set as environment variables — see [Configuration](#-configuration).
 
 ### Do I have to install anything?
