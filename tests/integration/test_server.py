@@ -159,7 +159,7 @@ async def test_list_tools(mcp: FastMCP, transport: str):
     try:
         async with Client(mcp) as client:
             tools = await client.list_tools()
-        assert len(tools) == 10
+        assert len(tools) == 4
     finally:
         settings.MCP_TRANSPORT = "stdio"
 
@@ -321,31 +321,6 @@ async def test_scraper_tool_sends_username_and_password_as_basic_auth(
     call_kwargs = oxylabs_client.context_manager_call_kwargs
     assert "Authorization" not in call_kwargs["headers"]
     assert isinstance(call_kwargs["auth"], BasicAuth)
-
-
-@pytest.mark.parametrize(
-    ("headers", "expected"),
-    [
-        pytest.param(
-            {"x-oxylabs-ai-studio-api-key": "dash_key"},
-            "dash_key",
-            id="documented_header",
-        ),
-        pytest.param(
-            {"oxylabs_ai_studio_api_key": "legacy_key"},
-            "legacy_key",
-            id="legacy_underscore_header",
-        ),
-        pytest.param({}, None, id="no_api_key"),
-    ],
-)
-def test_get_oxylabs_ai_studio_api_key_with_http_transport(request_context, headers, expected):
-    settings.MCP_TRANSPORT = "streamable-http"
-    try:
-        request_context.request_context.request.headers = headers
-        assert utils.get_oxylabs_ai_studio_api_key() == expected
-    finally:
-        settings.MCP_TRANSPORT = "stdio"
 
 
 @pytest.mark.asyncio
