@@ -26,7 +26,6 @@ dependencies = [
     "lxml-html-clean>=0.4.4",
     "markdownify==1.2.2",
     "mcp>=1.29.0,<2",
-    "oxylabs-ai-studio>=0.2.20",
     "pydantic>=2.13.3",
     "pydantic-settings>=2.14.0",
 ]
@@ -64,10 +63,6 @@ Repository = "https://github.com/oxylabs/oxylabs-mcp"
 module = "markdownify.*"
 ignore_missing_imports = true
 strict = true
-
-[[tool.mypy.overrides]]
-module = "oxylabs_mcp.tools.ai_studio"
-disable_error_code = ["import-untyped"]
 
 [tool.ruff]
 target-version = "py312"
